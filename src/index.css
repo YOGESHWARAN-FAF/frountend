@@ -1,0 +1,105 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 222.2 47% 11%;
+    --foreground: 210 40% 98%;
+
+    --card: 217.2 33% 17%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 217.2 33% 17%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 245 58% 67%;
+    --primary-hover: 245 58% 57%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 16% 47%;
+
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    --success: 142 71% 45%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 215 25% 27%;
+    --input: 215 25% 27%;
+    --ring: 245 58% 67%;
+
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 222.2 47% 11%;
+    --foreground: 210 40% 98%;
+
+    --card: 217.2 33% 17%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 217.2 33% 17%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 245 58% 67%;
+    --primary-hover: 245 58% 57%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 16% 47%;
+
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    --success: 142 71% 45%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 215 25% 27%;
+    --input: 215 25% 27%;
+    --ring: 245 58% 67%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+}
+
+@layer utilities {
+  .toggle-switch {
+    @apply relative w-11 h-6 bg-muted rounded-full cursor-pointer transition-colors duration-300;
+  }
+  
+  .toggle-switch::after {
+    content: '';
+    @apply absolute top-0.5 left-0.5 w-5 h-5 bg-white rounded-full transition-transform duration-300;
+  }
+  
+  .toggle-switch.active {
+    @apply bg-success;
+  }
+  
+  .toggle-switch.active::after {
+    @apply transform translate-x-5;
+  }
+}
